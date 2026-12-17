@@ -1,26 +1,131 @@
+/* Hallmark · v2.0.0 · theme: technical workbench · genre: modern-minimal · material: product · job: inspect cron schedules · signature: live expression editor · surface: absolute */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, the existing controls need a quieter surface hierarchy */
+/* Hallmark · answered F3 · the editor is the product capture and remains visible without scripting */
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #08111f;
+  --foreground: #e5eef7;
+  --card: #0d1a2a;
+  --card-foreground: #e5eef7;
+  --popover: #102238;
+  --popover-foreground: #e5eef7;
+  --primary: #36d1dc;
+  --primary-foreground: #062027;
+  --secondary: #102238;
+  --secondary-foreground: #d7e7f2;
+  --muted: #0b1726;
+  --muted-foreground: #8da5b8;
+  --accent: #16344a;
+  --accent-foreground: #e5eef7;
+  --destructive: #fb7185;
+  --destructive-foreground: #2a0a13;
+  --success: #4ade80;
+  --success-foreground: #062014;
+  --warning: #f5b84b;
+  --warning-foreground: #211507;
+  --border: #1d3850;
+  --input: #28475d;
+  --ring: #36d1dc;
+
+  /* Semantic Cron Field Colors */
+  --field-minute: #55d6e8;
+  --field-minute-bg: #0b3340;
+  --field-hour: #b2a1ff;
+  --field-hour-bg: #2b2350;
+  --field-dom: #63e6a3;
+  --field-dom-bg: #0c3a2c;
+  --field-month: #f6c667;
+  --field-month-bg: #463412;
+  --field-dow: #f58bb7;
+  --field-dow-bg: #481c35;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-field-minute: var(--field-minute);
+  --color-field-minute-bg: var(--field-minute-bg);
+  --color-field-hour: var(--field-hour);
+  --color-field-hour-bg: var(--field-hour-bg);
+  --color-field-dom: var(--field-dom);
+  --color-field-dom-bg: var(--field-dom-bg);
+  --color-field-month: var(--field-month);
+  --color-field-month-bg: var(--field-month-bg);
+  --color-field-dow: var(--field-dow);
+  --color-field-dow-bg: var(--field-dow-bg);
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+html {
+  overflow-x: clip;
+  background: var(--background);
+  scrollbar-color: var(--border) var(--background);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:where(button, input, select, a):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+:where(button, input, select):active {
+  opacity: 0.82;
+}
+
+:where(button, input, select):disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 28%, var(--background));
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
